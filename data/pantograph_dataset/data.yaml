@@ -1,0 +1,11 @@
+train: C:/Users/satya/light/pantograph-tracker/data/pantograph_dataset/train/images
+val: C:/Users/satya/light/pantograph-tracker/data/pantograph_dataset/valid/images
+test: C:/Users/satya/light/pantograph-tracker/data/pantograph_dataset/test/images
+
+nc: 3
+names: ['contact_point', 'mast', 'strip']
+
+# Classes:
+# 0: contact_point - The electrical contact point on top of pantograph
+# 1: mast - Support structure/pole for overhead wire
+# 2: strip - Carbon contact strip that touches the wire

@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data files (large files)
+data/raw/
+data/outputs/
+data/pantograph_dataset/train/
+data/pantograph_dataset/valid/
+data/pantograph_dataset/test/
+*.mp4
+*.avi
+*.mov
+
+# Model weights (large files)
+*.pt
+*.pth
+*.engine
+*.onnx
+
+# Logs
+*.log
+runs/
+wandb/
+mlruns/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+
+# Cache
+*.cache

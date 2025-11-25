@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  video_processor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./src:/app/src
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: ["python", "src/main.py"]
+
+  ffmpeg_service:
+    image: jrottenberg/ffmpeg:latest
+    volumes:
+      - ./data:/data
+    entrypoint: ["ffmpeg"]
+
+  yolo_service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./src:/app/src
+    command: ["python", "src/detection/yolo_detector.py"]
+
+  sam3_service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./src:/app/src
+    command: ["python", "src/segmentation/sam3_segmenter.py"]
+
+  visualization_service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./src:/app/src
+    command: ["python", "src/visualization/dashboard.py"]
+
+networks:
+  default:
+    driver: bridge
+
+volumes:
+  data:
+  models:
